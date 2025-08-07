@@ -1,28 +1,12 @@
-[gd_scene load_steps=4 format=3 uid="uid://b5h5638v7mfn0"]
+[gd_scene load_steps=2 format=3 uid="uid://b5h5638v7mfn0"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4hihk"]
-sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
-ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
-
-[sub_resource type="Sky" id="Sky_53q0u"]
-sky_material = SubResource("ProceduralSkyMaterial_4hihk")
-
-[sub_resource type="Environment" id="Environment_pjrb6"]
-background_mode = 2
-sky = SubResource("Sky_53q0u")
-tonemap_mode = 2
-glow_enabled = true
+[ext_resource type="PackedScene" uid="uid://cabfwc86gm7kk" path="res://entities/environment/terra/terra_main.tscn" id="1_53q0u"]
 
 [node name="Main" type="Node"]
 
 [node name="World" type="Node3D" parent="."]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World"]
-transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
-shadow_enabled = true
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="World"]
-environment = SubResource("Environment_pjrb6")
+[node name="TerraMain" parent="World" instance=ExtResource("1_53q0u")]
 
 [node name="Ui" type="Control" parent="."]
 layout_mode = 3
