@@ -175,9 +175,9 @@ func regenerate_mesh(planet_data : PlanetData):
 func _update_mesh(arrays : Array):
 	var _mesh := ArrayMesh.new()
 	_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	#var trimesh_collisions = _mesh.create_trimesh_shape()
-	#var collisionshape3d : CollisionShape3D = find_child("StaticBody3D").find_child("CollisionShape3D")
-	#collisionshape3d.set_shape(trimesh_collisions)
+	var trimesh_collisions = _mesh.create_trimesh_shape()
+	var collisionshape3d : CollisionShape3D = find_child("StaticBody3D").find_child("CollisionShape3D")
+	collisionshape3d.set_shape(trimesh_collisions)
 	
 	
 	self.mesh = _mesh

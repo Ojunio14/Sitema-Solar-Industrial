@@ -1,8 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://cabfwc86gm7kk"]
+[gd_scene load_steps=17 format=3 uid="uid://cabfwc86gm7kk"]
 
 [ext_resource type="PackedScene" uid="uid://b4aof1mn36dw7" path="res://entities/environment/terra/planet_terrain/planet_terrain.tscn" id="1_nkfh3"]
 [ext_resource type="Script" uid="uid://cno4adm87le3j" path="res://entities/environment/terra/planet_terrain/script/ocean.gd" id="3_0kpir"]
+[ext_resource type="PackedScene" uid="uid://4d1unh6aiv3y" path="res://entities/player/camera_orbital.tscn" id="4_63yc3"]
+[ext_resource type="Script" uid="uid://f10un1v41bir" path="res://group_camera.gd" id="4_c4bdh"]
 [ext_resource type="Script" uid="uid://cw4kj1w502cb" path="res://entities/environment/terra/planet_terrain/script/PlanetData.gd" id="4_nctgx"]
+[ext_resource type="PackedScene" uid="uid://dqpiif32bvyno" path="res://entities/player/camera_rts.tscn" id="5_c4bdh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nkfh3"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -28,6 +31,24 @@ radius = 400.0
 resolution = 40
 continent_threshold = 0.0
 metadata/_custom_type_script = "uid://cw4kj1w502cb"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0kpir"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_nctgx"]
+material = SubResource("StandardMaterial3D_0kpir")
+radius = 1.25
+height = 70.796
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_63yc3"]
+radius = 2.485
+height = 58.734
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6kfmv"]
+size = Vector2(50, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nctgx"]
+size = Vector3(50, 1, 50)
 
 [node name="TerraMain" type="Node3D"]
 
@@ -79,5 +100,38 @@ script = ExtResource("3_0kpir")
 normal = Vector3(0, 0, -1)
 planet_data = SubResource("Resource_c4bdh")
 
-[node name="CameraTeste" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 33.5614)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("CapsuleMesh_nctgx")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_63yc3")
+
+[node name="Group_Camera" type="Node3D" parent="."]
+script = ExtResource("4_c4bdh")
+
+[node name="CameraOrbital" parent="Group_Camera" node_paths=PackedStringArray("target") instance=ExtResource("4_63yc3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 48.259)
+target = NodePath("../../PlanetTerrain")
+sensitivity = 0.5
+orbit_radius = 600.0
+minimum_orbit_distance = 550.0
+maximum_orbit_distance = 900.0
+
+[node name="CameraRts" parent="Group_Camera" instance=ExtResource("5_c4bdh")]
+
+[node name="Node3D" type="Node3D" parent="Group_Camera"]
+
+[node name="Terrain_Plano_Group" type="Node3D" parent="."]
+
+[node name="Floor_TesteMesh" type="MeshInstance3D" parent="Terrain_Plano_Group"]
+mesh = SubResource("PlaneMesh_6kfmv")
+skeleton = NodePath("../..")
+
+[node name="Floor_Teste" type="StaticBody3D" parent="Terrain_Plano_Group/Floor_TesteMesh"]
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain_Plano_Group/Floor_TesteMesh/Floor_Teste"]
+shape = SubResource("BoxShape3D_nctgx")

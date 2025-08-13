@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://4d1unh6aiv3y"]
+
+[ext_resource type="Script" uid="uid://dp311lnw0mgf6" path="res://entities/player/script/camera_orbital.gd" id="1_58jw6"]
+
+[node name="CameraOrbital" type="Node3D"]
+script = ExtResource("1_58jw6")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
+current = true

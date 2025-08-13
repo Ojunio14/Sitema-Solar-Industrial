@@ -11,8 +11,8 @@ fractal_octaves = 1
 
 [sub_resource type="Resource" id="Resource_43x8k"]
 script = ExtResource("2_syb2c")
-radius = 21.995
-resolution = 20
+radius = 500.0
+resolution = 250
 continent_noise = SubResource("FastNoiseLite_yj7th")
 continent_threshold = 3.5
 metadata/_custom_type_script = "uid://cw4kj1w502cb"
@@ -108,11 +108,21 @@ mesh = SubResource("ArrayMesh_syb2c")
 script = ExtResource("1_pgsq2")
 normal = Vector3(0, 1, 0)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Up"]
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Up/StaticBody3D"]
+
 [node name="Down" type="MeshInstance3D" parent="."]
 material_override = SubResource("StandardMaterial3D_syb2c")
 mesh = SubResource("ArrayMesh_43x8k")
 script = ExtResource("1_pgsq2")
 normal = Vector3(0, -1, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Down"]
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Down/StaticBody3D"]
 
 [node name="Left" type="MeshInstance3D" parent="."]
 material_override = SubResource("StandardMaterial3D_syb2c")
@@ -120,11 +130,21 @@ mesh = SubResource("ArrayMesh_3j6f6")
 script = ExtResource("1_pgsq2")
 normal = Vector3(-1, 0, 0)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Left"]
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Left/StaticBody3D"]
+
 [node name="Right" type="MeshInstance3D" parent="."]
 material_override = SubResource("StandardMaterial3D_syb2c")
 mesh = SubResource("ArrayMesh_3kcgq")
 script = ExtResource("1_pgsq2")
 normal = Vector3(1, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Right"]
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Right/StaticBody3D"]
 
 [node name="Front" type="MeshInstance3D" parent="."]
 material_override = SubResource("StandardMaterial3D_syb2c")
@@ -132,8 +152,18 @@ mesh = SubResource("ArrayMesh_l4cbj")
 script = ExtResource("1_pgsq2")
 normal = Vector3(0, 0, 1)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Front"]
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Front/StaticBody3D"]
+
 [node name="Back" type="MeshInstance3D" parent="."]
 material_override = SubResource("StandardMaterial3D_syb2c")
 mesh = SubResource("ArrayMesh_opik0")
 script = ExtResource("1_pgsq2")
 normal = Vector3(0, 0, -1)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Back"]
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Back/StaticBody3D"]
